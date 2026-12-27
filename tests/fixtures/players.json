@@ -1,0 +1,160 @@
+{
+  "requestedSeason": {
+    "year": 2027,
+    "displayName": "2026-27",
+    "startDate": "2026-09-30T07:00:00.000+00:00",
+    "endDate": "2027-06-26T06:59:00.000+00:00",
+    "type": {
+      "id": "2",
+      "type": 2,
+      "name": "Regular Season",
+      "startDate": "2026-10-20T07:00:00.000+00:00",
+      "endDate": "2027-04-12T06:59:00.000+00:00",
+      "week": {
+        "number": 10,
+        "startDate": "2026-12-22T08:00:00.000+00:00",
+        "endDate": "2026-12-29T07:59:00.000+00:00",
+        "text": "Week 10"
+      }
+    }
+  },
+  "pagination": {
+    "count": 4,
+    "pages": 1
+  },
+  "categories": [
+    {
+      "name": "general",
+      "names": [
+        "gamesPlayed",
+        "avgMinutes",
+        "minutes",
+        "rebounds",
+        "avgRebounds"
+      ]
+    },
+    {
+      "name": "offensive",
+      "names": [
+        "avgPoints",
+        "avgAssists",
+        "points",
+        "assists"
+      ]
+    }
+  ],
+  "athletes": [
+    {
+      "athlete": {
+        "id": "4065648",
+        "displayName": "Jayson Tatum",
+        "teamShortName": "BOS"
+      },
+      "categories": [
+        {
+          "name": "general",
+          "values": [
+            28.0,
+            35.07143,
+            982.0,
+            197.0,
+            7.035714
+          ]
+        },
+        {
+          "name": "offensive",
+          "values": [
+            27.75,
+            6.857143,
+            777.0,
+            192.0
+          ]
+        }
+      ]
+    },
+    {
+      "athlete": {
+        "id": "3908809",
+        "displayName": "Donovan Mitchell",
+        "teamShortName": "CLE"
+      },
+      "categories": [
+        {
+          "name": "general",
+          "values": [
+            30.0,
+            34.1,
+            1023.0,
+            127.0,
+            4.233333
+          ]
+        },
+        {
+          "name": "offensive",
+          "values": [
+            24.966667,
+            5.233333,
+            749.0,
+            157.0
+          ]
+        }
+      ]
+    },
+    {
+      "athlete": {
+        "id": "4433627",
+        "displayName": "Keyonte George",
+        "teamShortName": "UTAH"
+      },
+      "categories": [
+        {
+          "name": "general",
+          "values": [
+            30.0,
+            33.966667,
+            1019.0,
+            114.0,
+            3.8
+          ]
+        },
+        {
+          "name": "offensive",
+          "values": [
+            20.333334,
+            7.0333333,
+            610.0,
+            211.0
+          ]
+        }
+      ]
+    },
+    {
+      "athlete": {
+        "id": "4711294",
+        "displayName": "Matas Buzelis",
+        "teamShortName": "CHI"
+      },
+      "categories": [
+        {
+          "name": "general",
+          "values": [
+            30.0,
+            28.033333,
+            841.0,
+            142.0,
+            4.733333
+          ]
+        },
+        {
+          "name": "offensive",
+          "values": [
+            15.633333,
+            1.9666667,
+            469.0,
+            59.0
+          ]
+        }
+      ]
+    }
+  ]
+}

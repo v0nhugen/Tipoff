@@ -1,0 +1,137 @@
+{
+  "season": {
+    "year": 2027,
+    "type": 2,
+    "name": "Regular Season",
+    "displayName": "2026-27",
+    "half": 1
+  },
+  "requestedSeason": {
+    "year": 2027,
+    "type": 2,
+    "name": "Regular Season",
+    "displayName": "2026-27"
+  },
+  "events": [
+    {
+      "id": "401910208",
+      "date": "2026-12-29T01:00Z",
+      "timeValid": true,
+      "competitions": [
+        {
+          "timeValid": true,
+          "status": {
+            "clock": 0.0,
+            "displayClock": "0.0",
+            "period": 0,
+            "type": {
+              "id": "1",
+              "name": "STATUS_SCHEDULED",
+              "state": "pre",
+              "completed": false,
+              "description": "Scheduled",
+              "detail": "Mon, December 28th at 8:00 PM EST",
+              "shortDetail": "12/28 - 8:00 PM EST"
+            }
+          },
+          "competitors": [
+            {
+              "homeAway": "home",
+              "team": {
+                "id": "2",
+                "abbreviation": "BOS"
+              }
+            },
+            {
+              "homeAway": "away",
+              "team": {
+                "id": "5",
+                "abbreviation": "CLE"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "401910222",
+      "date": "2026-12-31T01:00Z",
+      "timeValid": true,
+      "competitions": [
+        {
+          "timeValid": true,
+          "status": {
+            "clock": 0.0,
+            "displayClock": "0.0",
+            "period": 0,
+            "type": {
+              "id": "1",
+              "name": "STATUS_SCHEDULED",
+              "state": "pre",
+              "completed": false,
+              "description": "Scheduled",
+              "detail": "Wed, December 30th at 8:00 PM EST",
+              "shortDetail": "12/30 - 8:00 PM EST"
+            }
+          },
+          "competitors": [
+            {
+              "homeAway": "home",
+              "team": {
+                "id": "4",
+                "abbreviation": "CHI"
+              }
+            },
+            {
+              "homeAway": "away",
+              "team": {
+                "id": "2",
+                "abbreviation": "BOS"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "401910240",
+      "date": "2027-01-02T02:30Z",
+      "timeValid": true,
+      "competitions": [
+        {
+          "timeValid": true,
+          "status": {
+            "clock": 0.0,
+            "displayClock": "0.0",
+            "period": 0,
+            "type": {
+              "id": "1",
+              "name": "STATUS_SCHEDULED",
+              "state": "pre",
+              "completed": false,
+              "description": "Scheduled",
+              "detail": "Fri, January 1st at 9:30 PM EST",
+              "shortDetail": "1/1 - 9:30 PM EST"
+            }
+          },
+          "competitors": [
+            {
+              "homeAway": "home",
+              "team": {
+                "id": "26",
+                "abbreviation": "UTAH"
+              }
+            },
+            {
+              "homeAway": "away",
+              "team": {
+                "id": "2",
+                "abbreviation": "BOS"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

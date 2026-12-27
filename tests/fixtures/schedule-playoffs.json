@@ -1,0 +1,97 @@
+{
+  "season": {
+    "year": 2027,
+    "type": 2,
+    "name": "Regular Season",
+    "displayName": "2026-27",
+    "half": 1
+  },
+  "requestedSeason": {
+    "year": 2026,
+    "type": 3,
+    "name": "Postseason",
+    "displayName": "2025-26"
+  },
+  "events": [
+    {
+      "id": "401869191",
+      "date": "2026-04-19T17:00Z",
+      "timeValid": true,
+      "competitions": [
+        {
+          "timeValid": true,
+          "status": {
+            "clock": 720.0,
+            "displayClock": "12:00",
+            "period": 4,
+            "type": {
+              "id": "3",
+              "name": "STATUS_FINAL",
+              "state": "post",
+              "completed": true,
+              "description": "Final",
+              "detail": "Final",
+              "shortDetail": "Final"
+            }
+          },
+          "competitors": [
+            {
+              "homeAway": "home",
+              "team": {
+                "id": "2",
+                "abbreviation": "BOS"
+              }
+            },
+            {
+              "homeAway": "away",
+              "team": {
+                "id": "20",
+                "abbreviation": "PHI"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "401869396",
+      "date": "2026-04-21T23:00Z",
+      "timeValid": true,
+      "competitions": [
+        {
+          "timeValid": true,
+          "status": {
+            "clock": 720.0,
+            "displayClock": "12:00",
+            "period": 4,
+            "type": {
+              "id": "3",
+              "name": "STATUS_FINAL",
+              "state": "post",
+              "completed": true,
+              "description": "Final",
+              "detail": "Final",
+              "shortDetail": "Final"
+            }
+          },
+          "competitors": [
+            {
+              "homeAway": "home",
+              "team": {
+                "id": "2",
+                "abbreviation": "BOS"
+              }
+            },
+            {
+              "homeAway": "away",
+              "team": {
+                "id": "20",
+                "abbreviation": "PHI"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

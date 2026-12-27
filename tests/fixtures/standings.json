@@ -1,0 +1,220 @@
+{
+  "season": {
+    "year": 2027,
+    "startDate": "2026-09-30T07:00Z",
+    "endDate": "2027-06-26T06:59Z",
+    "displayName": "2026-27"
+  },
+  "children": [
+    {
+      "name": "Eastern Conference",
+      "isConference": true,
+      "standings": {
+        "season": 2027,
+        "entries": [
+          {
+            "team": {
+              "id": "4",
+              "abbreviation": "CHI"
+            },
+            "stats": [
+              {
+                "name": "losses",
+                "displayName": "Losses",
+                "shortDisplayName": "L",
+                "description": "Losses",
+                "abbreviation": "L",
+                "type": "losses",
+                "value": 17.0,
+                "displayValue": "17"
+              },
+              {
+                "name": "playoffSeed",
+                "displayName": "Position",
+                "shortDisplayName": "POS",
+                "description": "Projected seed in the NBA Playoffs, according to BPI",
+                "abbreviation": "SEED",
+                "type": "playoffseed",
+                "value": 9.0,
+                "displayValue": "9"
+              },
+              {
+                "name": "winPercent",
+                "displayName": "Win Percentage",
+                "shortDisplayName": "PCT",
+                "description": "Winning Percentage",
+                "abbreviation": "PCT",
+                "type": "winpercent",
+                "value": 0.43333334,
+                "displayValue": ".433"
+              },
+              {
+                "name": "wins",
+                "displayName": "Wins",
+                "shortDisplayName": "W",
+                "description": "Wins",
+                "abbreviation": "W",
+                "type": "wins",
+                "value": 13.0,
+                "displayValue": "13"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "5",
+              "abbreviation": "CLE"
+            },
+            "stats": [
+              {
+                "name": "losses",
+                "displayName": "Losses",
+                "shortDisplayName": "L",
+                "description": "Losses",
+                "abbreviation": "L",
+                "type": "losses",
+                "value": 17.0,
+                "displayValue": "17"
+              },
+              {
+                "name": "playoffSeed",
+                "displayName": "Position",
+                "shortDisplayName": "POS",
+                "description": "Projected seed in the NBA Playoffs, according to BPI",
+                "abbreviation": "SEED",
+                "type": "playoffseed",
+                "value": 8.0,
+                "displayValue": "8"
+              },
+              {
+                "name": "winPercent",
+                "displayName": "Win Percentage",
+                "shortDisplayName": "PCT",
+                "description": "Winning Percentage",
+                "abbreviation": "PCT",
+                "type": "winpercent",
+                "value": 0.4516129,
+                "displayValue": ".452"
+              },
+              {
+                "name": "wins",
+                "displayName": "Wins",
+                "shortDisplayName": "W",
+                "description": "Wins",
+                "abbreviation": "W",
+                "type": "wins",
+                "value": 14.0,
+                "displayValue": "14"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "2",
+              "abbreviation": "BOS"
+            },
+            "stats": [
+              {
+                "name": "losses",
+                "displayName": "Losses",
+                "shortDisplayName": "L",
+                "description": "Losses",
+                "abbreviation": "L",
+                "type": "losses",
+                "value": 8.0,
+                "displayValue": "8"
+              },
+              {
+                "name": "playoffSeed",
+                "displayName": "Position",
+                "shortDisplayName": "POS",
+                "description": "Projected seed in the NBA Playoffs, according to BPI",
+                "abbreviation": "SEED",
+                "type": "playoffseed",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "winPercent",
+                "displayName": "Win Percentage",
+                "shortDisplayName": "PCT",
+                "description": "Winning Percentage",
+                "abbreviation": "PCT",
+                "type": "winpercent",
+                "value": 0.7419355,
+                "displayValue": ".742"
+              },
+              {
+                "name": "wins",
+                "displayName": "Wins",
+                "shortDisplayName": "W",
+                "description": "Wins",
+                "abbreviation": "W",
+                "type": "wins",
+                "value": 23.0,
+                "displayValue": "23"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Western Conference",
+      "isConference": true,
+      "standings": {
+        "season": 2027,
+        "entries": [
+          {
+            "team": {
+              "id": "26",
+              "abbreviation": "UTAH"
+            },
+            "stats": [
+              {
+                "name": "losses",
+                "displayName": "Losses",
+                "shortDisplayName": "L",
+                "description": "Losses",
+                "abbreviation": "L",
+                "type": "losses",
+                "value": 23.0,
+                "displayValue": "23"
+              },
+              {
+                "name": "playoffSeed",
+                "displayName": "Position",
+                "shortDisplayName": "POS",
+                "description": "Projected seed in the NBA Playoffs, according to BPI",
+                "abbreviation": "SEED",
+                "type": "playoffseed",
+                "value": 12.0,
+                "displayValue": "12"
+              },
+              {
+                "name": "winPercent",
+                "displayName": "Win Percentage",
+                "shortDisplayName": "PCT",
+                "description": "Winning Percentage",
+                "abbreviation": "PCT",
+                "type": "winpercent",
+                "value": 0.2580645,
+                "displayValue": ".258"
+              },
+              {
+                "name": "wins",
+                "displayName": "Wins",
+                "shortDisplayName": "W",
+                "description": "Wins",
+                "abbreviation": "W",
+                "type": "wins",
+                "value": 8.0,
+                "displayValue": "8"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

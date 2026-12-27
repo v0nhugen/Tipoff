@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tipoff companion</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+  <main class="companion">
+    <section id="speech-bubble" class="speech-bubble" aria-label="Today's game update" aria-busy="false">
+      <header class="speech-header">
+        <img src="assets/tipoff logo.png" width="22" height="22" alt="">
+        <strong>tipoff.</strong>
+        <span id="widget-day"></span>
+        <button id="bubble-close" type="button" aria-label="Close speech bubble">×</button>
+      </header>
+      <div id="matchup-logos" class="matchup-logos" aria-hidden="true"></div>
+      <div id="speech-content" class="speech-content" aria-hidden="true"></div>
+      <p id="speech-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+      <footer class="speech-footer">
+        <span id="widget-update"></span>
+        <button id="skip-typing" type="button" hidden>Show all</button>
+        <button id="widget-settings" type="button">Settings</button>
+        <button id="widget-hide" type="button">Hide</button>
+      </footer>
+    </section>
+    <button id="basketball" class="basketball-companion" type="button" aria-label="Tipoff basketball: toggle game update" aria-controls="speech-bubble" aria-expanded="true" title="Click for today's game. Drag the basketball to move Tipoff.">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs><radialGradient id="ball-fill" cx="32%" cy="25%" r="80%"><stop stop-color="#edbc82"/><stop offset=".6" stop-color="#DDA15E"/><stop offset="1" stop-color="#BC6C25"/></radialGradient></defs>
+        <circle cx="50" cy="50" r="46" fill="url(#ball-fill)" stroke="#633b20" stroke-width="3"/>
+        <g fill="none" stroke="#633b20" stroke-width="2.5"><path d="M50 4v92M4 50h92"/><path d="M20 15c30 17 30 53 0 70M80 15c-30 17-30 53 0 70"/></g>
+      </svg>
+    </button>
+  </main>
+  <script src="widget.js"></script>
+</body>
+</html>
