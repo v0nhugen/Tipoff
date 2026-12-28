@@ -40,6 +40,19 @@ func runGameAnalysisTests() {
     var unknown = snapshot; unknown.injury = nil
     let provisional = analyse(unknown)
     precondition(provisional.rating == .mustWatch && provisional.provisional && provisional.players.contains("unknown"), "Strong matchup can be provisional without inventing available stars")
+    precondition(!provisional.storyline.contains("Season scoring leaders"), "Unknown participation cannot create a scoring duel")
+    var probable = snapshot
+    probable.injury = report(players.prefix(4).map { injury($0, $0.id == "test:b1" ? "Probable" : "Available") })
+    let probableAnalysis = analyse(probable)
+    precondition(probableAnalysis.players.contains("Boston One — probable") && probableAnalysis.storyline.contains("Season scoring leaders") && probableAnalysis.provisional, "Probable permits player appeal while remaining provisional")
+    precondition(validatedBrief("Boston One is probable, adding a potential scoring draw against Cleveland One in a closely matched contest, though participation remains unconfirmed.", analysis: probableAnalysis) != nil, "Probable player may appear with a clear qualification")
+    var doubtful = snapshot
+    doubtful.injury = report(players.prefix(4).map { injury($0, $0.id == "test:b1" ? "Doubtful" : "Available") })
+    let doubtfulAnalysis = analyse(doubtful)
+    precondition(doubtfulAnalysis.players.contains("Boston One — doubtful") && !doubtfulAnalysis.storyline.contains("Season scoring leaders"), "Doubtful remains explicit and cannot create a scoring duel")
+    precondition(validatedBrief("Boston One faces Cleveland One in a compelling scoring matchup, with both teams closely matched and player availability still unconfirmed.", analysis: doubtfulAnalysis) != nil, "Named matchup may be discussed with explicit uncertainty")
+    precondition(validatedBrief("With Boston One doubtful, the teams still offer a close matchup, but his participation is unconfirmed and the draw depends on availability.", analysis: doubtfulAnalysis) != nil, "Correct doubtful context is allowed")
+    precondition(validatedBrief("Boston One will play against Cleveland One, giving the game a leading scorer matchup despite the doubtful report.", analysis: doubtfulAnalysis) == nil, "Definite participation claims remain rejected")
     unknown.standings = nil
     precondition(analyse(unknown).rating == .casual, "Missing data defaults to casual, not boring")
 

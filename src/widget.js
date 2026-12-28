@@ -26,15 +26,21 @@ window.applyTipoffPlacement = (placement) => {
 function bubbleLines(data) {
   if (!data.available) return [{ text: data.message || 'Today’s schedule is unavailable.' }];
   if (!data.games.length) return [{ text: data.stale ? 'No game is listed in the saved schedule. The data may be out of date.' : `No game today for ${data.teamNames?.[data.team] || 'your team'}. A little rest before tipoff!` }];
+  const games = data.games.map(game => ({
+    game,
+    analysis: data.analyses?.find(item => item.gameID === game.id),
+    brief: data.briefs?.find(item => item.gameID === game.id),
+  }));
+  if (games.some(({ analysis, brief }) => analysis?.rating && (!brief || brief.source === 'Preparing summary'))) {
+    return [{ text: 'Loading game summary…', kind: 'loading' }];
+  }
   const result = [];
-  for (const game of data.games) {
+  for (const { game, analysis, brief } of games) {
     const time = game.timeConfirmed === true ? new Date(game.start).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : 'Time unconfirmed';
     result.push({ text: `${game.away} vs ${game.home} · ${time} · ${game.status || 'Status unavailable'}`, kind: 'game-info' });
-    const analysis = data.analyses?.find((item) => item.gameID === game.id);
     if (analysis?.rating) {
       result.push({ text: analysis.rating, kind: `rating ${analysis.tone}` });
-      const brief = data.briefs?.find((item) => item.gameID === game.id);
-      result.push({ text: brief?.text || analysis.summary || 'A provisional pick based on limited saved evidence.' });
+      result.push({ text: brief.text });
     } else if (analysis?.note) {
       result.push({ text: analysis.note });
     }
@@ -65,6 +71,7 @@ function startTyping() {
   let characterCount = 0;
   announcement.textContent = '';
   content.scrollTop = 0;
+  if (lines.some(line => line.kind === 'loading')) { finishTyping(false); return; }
   if (reducedMotion.matches) { finishTyping(); return; }
   skip.hidden = false;
   bubble.setAttribute('aria-busy', 'true');
@@ -94,7 +101,7 @@ function closeBubble() {
   ball.focus({ preventScroll: true });
   requestLayout();
 }
-function renderLogos(games) {
+function renderLogos(games, records = {}) {
   const logos = document.querySelector('#matchup-logos');
   logos.replaceChildren();
   for (const game of games) {
@@ -103,6 +110,10 @@ function renderLogos(games) {
       if (index) pair.append(document.createTextNode('vs'));
       const image = document.createElement('img'); image.src = `assets/team_logos/${team}.svg`; image.alt = '';
       pair.append(image);
+      const record = document.createElement('span');
+      record.textContent = records[team] || '—';
+      record.title = records[team]?.endsWith('*') ? 'Saved record — standings are out of date' : records[team] ? 'Wins–losses' : 'Record unavailable';
+      pair.append(record);
     }
     logos.append(pair);
   }
@@ -130,12 +141,12 @@ window.renderTipoffWidget = (data) => {
   document.querySelector('#widget-update').title = data.updatedAt ? `Schedule updated ${new Date(data.updatedAt).toLocaleString()}. Injuries use a weekly snapshot.` : 'Schedule update time unavailable.';
   const diagnostic = data.briefs?.find(item => item.diagnostic)?.diagnostic;
   if (diagnostic) {
-    document.querySelector('#widget-update').textContent += ' · AI unavailable';
+    document.querySelector('#widget-update').textContent += diagnostic.startsWith('AI response rejected') ? ' · AI response rejected' : ' · AI unavailable';
     document.querySelector('#widget-update').title += ` ${diagnostic}`;
   }
   const message = bubbleLines(data);
-  const key = JSON.stringify([data.team, day, message]);
-  if (key === messageKey) return; // An unchanged refresh must not restart the animation.
+  const key = JSON.stringify([data.team, day, message, data.games.map(game => [data.records?.[game.away], data.records?.[game.home]])]);
+  if (key === messageKey) { measureBubble(); requestLayout(); return; } // // An unchanged refresh must not restart the animation.
   messageKey = key;
   if (previousTeam !== undefined && previousTeam !== data.team) {
     setBubbleOpen(true);
@@ -149,7 +160,7 @@ window.renderTipoffWidget = (data) => {
     node.textContent = line.text; content.append(node);
     return { ...line, node, characters: Array.from(line.text) };
   });
-  renderLogos(data.games || []);
+  renderLogos(data.games || [], data.records);
   measureBubble();
   requestLayout();
   if (bubbleOpen) startTyping(); else finishTyping(false);

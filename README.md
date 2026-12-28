@@ -1,6 +1,6 @@
 # Tipoff
 
-A small macOS basketball companion with typed speech-bubble game updates, favourite-team settings, weekly games, standings, player averages and a frozen weekly injury snapshot. Built with Swift, WebKit, HTML/CSS/JavaScript and Apple's system frameworks. No server, paid API or external packages.
+A small macOS basketball companion with typed speech-bubble game updates, favourite-team settings, weekly games, standings, player averages and a frozen weekly injury snapshot. Built with Swift, WebKit, HTML/CSS/JavaScript and Apple's system frameworks. No server or external packages. Summaries run locally using Apple Intelligence; no API key, paid AI service or Python backend is required.
 
 ## Run
 
@@ -30,6 +30,7 @@ macos/
   Widget.swift             Transparent native panel, drag/resize and today's game
   CompanionPlacement.swift Screen-aware bubble and basketball geometry
   GameAnalysis.swift       Three-tier watch guide with explicit reasons
+  GameBrief.swift          Summary loading, caching and factual fallback
   Models.swift             Data models, team identifiers and date helpers
   NBAFeeds.swift           Schedule, standings and player parsers/network access
   InjuryReport.swift       Official report text parser and PDF-link discovery
@@ -38,6 +39,7 @@ macos/
 assets/                    Runtime branding and 30 team logos; source provenance
 scripts/                   Build and test scripts
 tests/                     Swift checks and small source-format fixtures
+docs/                      Future analysis improvements and source notes
 design/                    Unused artwork retained for future design work
 ```
 
@@ -99,7 +101,9 @@ Live collection previously retrieved three BOS weekly games, four team records, 
 
 ## Game analysis
 
-Each active game shows **MUST WATCH**, **WATCH IF FREE**, or **BORING** in bold, followed by one paragraph of at most 40 words. The category is computed locally from the existing cache. On supported Macs with Apple Intelligence enabled, Apple’s on-device Foundation Models framework rewrites that evidence into a compact summary. No API key, subscription or cloud upload is required. If the model is unavailable, generation fails, or the output fails validation, a compact factual fallback is shown. The footer identifies “On-device AI” or “Saved facts”. AI does not determine the rating or fetch news. The prompt receives qualitative matchup evidence and player names, excluding the canned verdict and numerical records/averages. Successful summaries are reused in memory. A failed attempt can be retried on a later update after 60 seconds (no retry loop). The footer marks AI failures; hover it for the reason, also logged to Console.
+Each active game shows **MUST WATCH**, **WATCH IF FREE**, or **BORING**, followed by a short paragraph. The rating uses local rules; Apple’s on-device Foundation Models framework writes the summary from saved data. This requires macOS 26 and Apple Intelligence enabled with its model available. No AI API key, server, subscription or cloud request is used. Existing NBA data downloads remain unchanged.
+
+The widget shows “Loading game summary…” until generation completes. Successful output is labelled “On-device AI”; unavailable/rejected output shows a game-specific “Saved facts” fallback with a diagnostic tooltip. Summaries target three short sentences and 50–70 words, capped at 100. The model does not browse or verify live injuries/news. Weekly injury limitations still apply, and Probable remains provisional.
 
 - **Star proxy:** each team's top two points-per-game scorers with at least five games played and 24 minutes per game. This is a transparent heuristic, not a claim about official star status. Missing qualifying data stays unknown.
 - **Availability:** use only the frozen report's exact ET date, matchup and team context, matched to the player. “Available” and “Out” are explicit statuses. Not listed, questionable/probable/doubtful, missing/unsubmitted coverage and reports for other games never become confirmed availability.
@@ -119,9 +123,9 @@ Unknown statuses or stale/missing inputs show **PROVISIONAL**. The short paragra
 
 ## Companion behaviour
 
-The visual basketball and speech bubble are drawn locally with SVG/CSS in a transparent native panel. Collapsing the bubble shrinks the native window to the basketball's size so the empty former bubble area does not block the desktop. Opening it sizes the bubble from its full text, capped to the visible screen; long messages scroll inside the bubble. The basketball's centre is its anchor. The bubble opens above or below it according to available vertical space and extends left or right toward screen centre. Its tail stays aligned to the ball; long text scrolls instead of pushing the ball away. Orientation settles when a drag finishes.
+The visual basketball and speech bubble are drawn locally with SVG/CSS in a transparent native panel. The ball artwork bounces inside a fixed click/drag area; reduced-motion preferences disable the bounce. Collapsing the bubble shrinks the native window to the basketball's size so the empty former bubble area does not block the desktop. Opening it sizes the bubble from its full text, capped to the visible screen; long messages scroll inside the bubble. The basketball's centre is its anchor. The bubble opens above or below it according to available vertical space and extends left or right toward screen centre. Its tail stays aligned to the ball; long text scrolls instead of pushing the ball away. Orientation settles when a drag finishes.
 
-Typing uses a single cancellable timer. A changed game/analysis replaces the previous animation; unchanged data or timestamp-only refreshes do not restart it. Closing or hiding the bubble stops typing, and screen readers receive the completed message once. No audio or new network requests are added. On-device summary jobs share duplicate work, cache unchanged evidence in memory, and reject obsolete team responses; the existing game analysis and dataset refresh rules are unchanged.
+Typing uses a single cancellable timer. A changed game/analysis replaces the previous animation; unchanged data or timestamp-only refreshes do not restart it. Closing or hiding the bubble stops typing, and screen readers receive the completed message once. No audio or new network requests are added. Summary jobs share duplicate work, cache unchanged evidence in memory, and reject obsolete team responses; the existing game analysis and dataset refresh rules are unchanged.
 
 The companion uses a borderless, non-opaque native panel with clear WebKit and page backgrounds. Only the basketball and cream speech bubble are drawn; the surrounding rectangle is transparent. The settings window retains its original colours. The saved basketball centre is independent of bubble size/orientation, supports secondary displays, and recovers into a visible screen if a monitor is removed. Existing saved window positions are adopted on the first launch of this layout.
 
@@ -132,3 +136,10 @@ The completed-game category is a **replay-context guide**, calculated from the s
 Storylines now include supported schedule context and season scoring-leader matchups; stakes distinguish same/cross-conference context and close saved records. Exact seeding, clinching, series and elimination implications remain unverified.
 
 See [the analysis improvement plan](docs/analysis-plan.md) for prioritized pre-tipoff evidence capture, event-linked sourced previews, recent form/head-to-head, and verified postseason stakes. The plan identifies a successfully inspected free ESPN news feed; news collection is a proposed next step rather than an active background request.
+
+
+## Local AI setup
+
+Enable Apple Intelligence in macOS System Settings and allow its model to finish downloading. Open Tipoff normally, including at login: no terminal service needs to run. Existing API environment variables or old Keychain keys are no longer used. You may stop any previously running Python backend with Ctrl+C.
+
+Validation allows qualified player mentions, numbers already present in the saved evidence, and ordinary descriptive wording. Summaries still target 50–70 words, with a tolerant ceiling of 100 words/900 characters. Explicit participation claims, contradictory category labels, invented numbers and unsupported conference ties/league rankings remain rejected. These checks are guardrails, not a complete factual verifier.

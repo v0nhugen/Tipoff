@@ -12,6 +12,7 @@ struct WidgetData: Encodable {
     let message: String?
     var analyses: [GameAnalysis] = []
     var briefs: [GameBrief] = []
+    var records: [String: String] = [:]
 }
 
 func widgetData(team: String?, snapshot: Snapshot?, now: Date = Date(), zone: TimeZone = .current) -> WidgetData {
@@ -22,8 +23,16 @@ func widgetData(team: String?, snapshot: Snapshot?, now: Date = Date(), zone: Ti
     var calendar = Calendar(identifier: .gregorian); calendar.timeZone = zone
     let games = schedule.value.filter { calendar.isDate($0.start, inSameDayAs: now) && [$0.home, $0.away].contains(team) }.sorted { $0.start < $1.start }
     let stale = now.timeIntervalSince(schedule.updatedAt) >= 3600 || schedule.updatedAt > now || snapshot?.failures["schedule"] != nil
+    var records: [String: String] = [:]
+    if let standings = snapshot?.standings, standings.favourite == team, standings.season == seasonYear(Week(now: now, zone: zone)) {
+        let relevant = Set(games.flatMap { [$0.home, $0.away] })
+        let staleRecords = now.timeIntervalSince(standings.updatedAt) >= 86400 || standings.updatedAt > now || snapshot?.failures["standings"] != nil
+        for row in standings.value where relevant.contains(row.team) {
+            records[row.team] = "\(row.wins)–\(row.losses)" + (staleRecords ? "*" : "")
+        }
+    }
     return WidgetData(team: team, day: now, games: games, available: true, updatedAt: schedule.updatedAt, stale: stale, message: nil,
-                      analyses: games.map { analyseGame($0, favourite: team, snapshot: snapshot!, now: now, zone: zone) })
+                      analyses: games.map { analyseGame($0, favourite: team, snapshot: snapshot!, now: now, zone: zone) }, records: records)
 }
 
 private final class CompanionPanel: NSPanel {
@@ -128,7 +137,7 @@ final class WidgetWindow: NSObject, WKNavigationDelegate, WKScriptMessageHandler
         data = value
         let analyses = value.analyses.filter { $0.rating != nil }
         data.briefs = analyses.map { briefWriter.availableBrief($0) }
-        render() // A short factual paragraph is visible immediately, even if AI is unavailable.
+        render() // Show the loading message until the summary request has completed.
         guard !analyses.isEmpty else { return }
         briefTask = Task { @MainActor [weak self] in
             guard let self = self else { return }

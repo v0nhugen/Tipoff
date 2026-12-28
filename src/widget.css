@@ -108,6 +108,10 @@ html, body {
 .speech-line:last-child {
   margin-bottom: 0;
 }
+.speech-line.game-info {
+  font-size: 10px;
+  color: var(--muted);
+}
 .speech-line.rating {
   display: block;
   padding: 6px 8px;
@@ -117,20 +121,16 @@ html, body {
   letter-spacing: .2px;
 }
 .rating.must-watch {
-  background: #93501b;
-  color: var(--cream);
+  background: #DDE8CB;
+  color: #34452B;
 }
 .rating.casual {
-  background: var(--gold);
-  color: var(--text);
+  background: #DFEAF0;
+  color: #354F60;
 }
 .rating.boring {
-  background: #efe1c5;
-  color: var(--muted);
-}
-.speech-line.note {
-  font-size: 9px;
-  color: var(--muted);
+  background: #E8E3DC;
+  color: #665C50;
 }
 .speech-line.typing::after {
   content: '▏';
@@ -177,19 +177,43 @@ html, body {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  filter: drop-shadow(0 5px 4px #432b1b2b);
-  animation: basketball-idle 3s ease-in-out infinite;
+  isolation: isolate;
 }
 .basketball-companion svg {
   display: block;
   width: 100%;
   height: 100%;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 3px 3px #432b1b2b);
+  animation: basketball-bounce 1.2s infinite;
+}
+.basketball-companion::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 16px;
+  bottom: 0;
+  width: 48px;
+  height: 7px;
+  border-radius: 50%;
+  background: #432b1b2b;
+  filter: blur(2px);
+  animation: basketball-shadow 1.2s infinite;
 }
 .basketball-companion:hover {
   filter: drop-shadow(0 5px 6px #432b1b44);
 }
 .basketball-companion:active {
   transform: scale(.96);
+}
+/* The shared button outline forms a circle around the transparent hit area.
+   Keep the ball ring-free; keyboard focus uses a gentle artwork highlight. */
+.basketball-companion:focus,
+.basketball-companion:focus-visible {
+  outline: none;
+}
+.basketball-companion:focus-visible svg {
+  filter: brightness(1.08) drop-shadow(0 3px 3px #432b1b2b);
 }
 .sr-only {
   position: absolute;
@@ -199,18 +223,36 @@ html, body {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-@keyframes basketball-idle {
+/* Animate the artwork inside a stationary button so clicking and dragging
+   keep the same hit area and the speech bubble stays anchored. */
+@keyframes basketball-bounce {
   0%, 100% {
-    translate: 0 0;
+    transform: translateY(0) scale(1.08, .92);
+    animation-timing-function: cubic-bezier(.2, .65, .35, 1);
   }
-  50% {
-    translate: 0 -3px;
+  12% {
+    transform: translateY(-3px) scale(.97, 1.03);
+    animation-timing-function: cubic-bezier(.2, .65, .35, 1);
   }
+  48% {
+    transform: translateY(-12px) scale(1);
+    animation-timing-function: cubic-bezier(.65, 0, .85, .4);
+  }
+  88% {
+    transform: translateY(0) scale(1.1, .9);
+    animation-timing-function: ease-out;
+  }
+}
+@keyframes basketball-shadow {
+  0%, 88%, 100% { transform: scaleX(1); opacity: .85; }
+  48% { transform: scaleX(.6); opacity: .35; }
+}
+/* base.css disables element animations; include the shadow pseudo-element too. */
+@media (prefers-reduced-motion: reduce) {
+  .basketball-companion::before { animation: none; }
 }
 @keyframes cursor {
   50% {
     opacity: 0;
   }
 }
-
-.speech-line.game-info { font-size: 10px; color: var(--muted); }

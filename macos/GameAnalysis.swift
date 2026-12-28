@@ -20,6 +20,7 @@ struct GameAnalysis: Encodable {
     let storyline: String
     let matchup: String
     let note: String
+    var gameContext: String = ""
 }
 
 // A small, deterministic guide. No generated news, guessed availability or API calls.
@@ -31,7 +32,8 @@ func analyseGame(_ game: Game, favourite: String, snapshot: Snapshot, now: Date 
     func result(_ rating: WatchRating?, provisional: Bool, players: String, storyline: String, matchup: String, note: String, summary: String = "", stakes: String = "") -> GameAnalysis {
         GameAnalysis(gameID: game.id, rating: rating, tone: rating?.tone ?? "unavailable", provisional: provisional,
                      replay: isReplay, summary: summary, stakes: stakes,
-                     players: players, storyline: storyline, matchup: matchup, note: note)
+                     players: players, storyline: storyline, matchup: matchup, note: note,
+                     gameContext: "\(nbaNames[game.away] ?? game.away) at \(nbaNames[game.home] ?? game.home), start \(ISO8601DateFormatter().string(from: game.start)), status \(game.status ?? "unknown")")
     }
     guard [game.home, game.away].contains(favourite), snapshot.team == favourite else {
         return result(nil, provisional: true, players: "Player data unavailable.", storyline: "Context unavailable.", matchup: "Wrong-team data excluded.", note: "Analysis unavailable.")
@@ -81,7 +83,6 @@ func analyseGame(_ game: Game, favourite: String, snapshot: Snapshot, now: Date 
             allIdentified = false; allAvailable = false; allStatusesKnown = false
             playerLines.append("\(team): leading-player data unavailable."); continue
         }
-        scoringLeaders.append(stars[0])
         let coverage = reportUsable ? report?.value.coverage.first(where: { $0.team == team && $0.gameDate == gameDate && $0.matchup == gameMatchup }) : nil
         let rows = coverage?.state == "reported" && game.timeConfirmed == true ? report!.value.rows.filter { $0.team == team && $0.gameDate == gameDate && $0.matchup == gameMatchup } : []
         let descriptions = stars.map { player -> String in
@@ -89,6 +90,7 @@ func analyseGame(_ game: Game, favourite: String, snapshot: Snapshot, now: Date 
                 injury.playerID == player.id || matchingPlayerID(injury, players: sourcePlayers) == player.id
             }
             let status = entries.count == 1 ? entries[0].status : "Unknown"
+            if player.id == stars[0].id && ["Available", "Probable"].contains(status) { scoringLeaders.append(player) }
             if status != "Available" { allAvailable = false }
             if !["Available", "Out"].contains(status) { allStatusesKnown = false }
             if status == "Out" { teamsWithOut.insert(team) }
