@@ -42,8 +42,9 @@ func runGameBriefTests() async {
     precondition(specificFallback.text.contains("DET 17–14") && specificFallback.text.contains("Example Player"), "Failure summary retains game-specific records and scoring leaders")
     precondition(!specificFallback.text.contains("Some appeal here") && specificFallback.text.contains("unconfirmed"), "Generic verdict removed; availability qualified")
     let qualitative = GameBriefWriter.evidence(numeric)
-    precondition(!qualitative.contains("must-watch") && !qualitative.contains("PPG") && !qualitative.contains(".500") && !qualitative.contains("17–14"), "Prompt removes category wording from the rationale and numerical distractions")
+    precondition(!qualitative.contains("must-watch") && qualitative.contains("PPG") && qualitative.contains("17–14"), "Prompt includes saved stats and records without copying category wording into the rationale")
     precondition(qualitative.contains("Example Player") && qualitative.contains("not closely matched"), "Player names and qualitative matchup retained")
+    precondition(validatedBrief("Example Player averages 24.20 points, offering a scoring hook despite uneven records and unconfirmed player availability.", analysis: numeric) != nil, "Equivalent decimal formatting must not reject a saved statistic")
     var calls = 0
     let writer = GameBriefWriter(generate: { input in calls += 1; precondition(input.contains("rating_reason")); await Task.yield(); return output })
     precondition(writer.availableBrief(analysis).source == "Preparing summary", "Show loading rather than a canned verdict before generation")

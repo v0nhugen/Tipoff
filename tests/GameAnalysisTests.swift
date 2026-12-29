@@ -49,6 +49,8 @@ func runGameAnalysisTests() {
     var doubtful = snapshot
     doubtful.injury = report(players.prefix(4).map { injury($0, $0.id == "test:b1" ? "Doubtful" : "Available") })
     let doubtfulAnalysis = analyse(doubtful)
+    precondition(doubtfulAnalysis.localFacts.contains("Exact-game injury status: Doubtful") && doubtfulAnalysis.localFacts.contains("Season averages") && doubtfulAnalysis.localFacts.contains("Test only"), "Prompt evidence contains matched injury status/reason and local stats")
+    precondition(provisional.localFacts.contains("availability is unknown"), "Missing report remains unknown in prompt evidence")
     precondition(doubtfulAnalysis.players.contains("Boston One — doubtful") && !doubtfulAnalysis.storyline.contains("Season scoring leaders"), "Doubtful remains explicit and cannot create a scoring duel")
     precondition(validatedBrief("Boston One faces Cleveland One in a compelling scoring matchup, with both teams closely matched and player availability still unconfirmed.", analysis: doubtfulAnalysis) != nil, "Named matchup may be discussed with explicit uncertainty")
     precondition(validatedBrief("With Boston One doubtful, the teams still offer a close matchup, but his participation is unconfirmed and the draw depends on availability.", analysis: doubtfulAnalysis) != nil, "Correct doubtful context is allowed")

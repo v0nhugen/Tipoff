@@ -21,6 +21,7 @@ struct GameAnalysis: Encodable {
     let matchup: String
     let note: String
     var gameContext: String = ""
+    var localFacts: String = ""
 }
 
 // A small, deterministic guide. No generated news, guessed availability or API calls.
@@ -29,11 +30,13 @@ func analyseGame(_ game: Game, favourite: String, snapshot: Snapshot, now: Date 
     let season = seasonYear(week)
     let isReplay = game.status == "Final"
     let opponent = game.home == favourite ? game.away : game.home
+    var localFacts: [String] = []
     func result(_ rating: WatchRating?, provisional: Bool, players: String, storyline: String, matchup: String, note: String, summary: String = "", stakes: String = "") -> GameAnalysis {
         GameAnalysis(gameID: game.id, rating: rating, tone: rating?.tone ?? "unavailable", provisional: provisional,
                      replay: isReplay, summary: summary, stakes: stakes,
                      players: players, storyline: storyline, matchup: matchup, note: note,
-                     gameContext: "\(nbaNames[game.away] ?? game.away) at \(nbaNames[game.home] ?? game.home), start \(ISO8601DateFormatter().string(from: game.start)), status \(game.status ?? "unknown")")
+                     gameContext: "\(nbaNames[game.away] ?? game.away) at \(nbaNames[game.home] ?? game.home), start \(ISO8601DateFormatter().string(from: game.start)), status \(game.status ?? "unknown")",
+                     localFacts: localFacts.joined(separator: "\n"))
     }
     guard [game.home, game.away].contains(favourite), snapshot.team == favourite else {
         return result(nil, provisional: true, players: "Player data unavailable.", storyline: "Context unavailable.", matchup: "Wrong-team data excluded.", note: "Analysis unavailable.")
@@ -47,6 +50,9 @@ func analyseGame(_ game: Game, favourite: String, snapshot: Snapshot, now: Date 
     let own = correctStandings ? standings?.value.first(where: { $0.team == favourite }) : nil
     let other = correctStandings ? standings?.value.first(where: { $0.team == opponent }) : nil
     let standingsFresh = correctStandings && now.timeIntervalSince(standings!.updatedAt) < 86400 && standings!.updatedAt <= now && snapshot.failures["standings"] == nil
+    if let own = own, let other = other {
+        localFacts.append("Saved standings: \(own.team) \(own.wins)–\(own.losses); \(other.team) \(other.wins)–\(other.losses). Updated \(ISO8601DateFormatter().string(from: standings!.updatedAt)). Fresh: \(standingsFresh).")
+    }
     let enoughGames = (own.map { $0.wins + $0.losses >= 10 } ?? false) && (other.map { $0.wins + $0.losses >= 10 } ?? false)
     let recordsUsable = standingsFresh && enoughGames
     let close = recordsUsable && abs(own!.winPercentage - other!.winPercentage) <= 0.10 + 0.000001
@@ -66,6 +72,9 @@ func analyseGame(_ game: Game, favourite: String, snapshot: Snapshot, now: Date 
     let sourcePlayers = playerDataUsable ? playerData!.value : []
     let report = snapshot.injury
     let reportUsable = report?.favourite == favourite && report?.week == week && snapshot.failures["injury"] == nil
+    if reportUsable, let report = report {
+        localFacts.append("Weekly injury report: \(report.value.timestamp); collected \(ISO8601DateFormatter().string(from: report.updatedAt)). Only exact game date and matchup rows below apply. Not live availability.")
+    } else { localFacts.append("Matching weekly injury report unavailable; player availability is unknown.") }
     let formatter = DateFormatter()
     formatter.locale = Locale(identifier: "en_US_POSIX"); formatter.timeZone = TimeZone(identifier: "America/New_York"); formatter.dateFormat = "MM/dd/yyyy"
     let gameDate = formatter.string(from: game.start)
@@ -90,6 +99,8 @@ func analyseGame(_ game: Game, favourite: String, snapshot: Snapshot, now: Date 
                 injury.playerID == player.id || matchingPlayerID(injury, players: sourcePlayers) == player.id
             }
             let status = entries.count == 1 ? entries[0].status : "Unknown"
+            let reason = entries.count == 1 ? entries[0].reason : "No unique matching injury entry for this exact game; absence is not Available."
+            localFacts.append("\(team) | \(player.name) | Season averages (not game totals): \(player.points) points, \(player.rebounds) rebounds, \(player.assists) assists, \(player.minutes) minutes; \(player.gamesPlayed) games. Exact-game injury status: \(status). Reason: \(reason). Coverage: \(coverage?.state ?? "unavailable") for \(gameDate) \(gameMatchup).")
             if player.id == stars[0].id && ["Available", "Probable"].contains(status) { scoringLeaders.append(player) }
             if status != "Available" { allAvailable = false }
             if !["Available", "Out"].contains(status) { allStatusesKnown = false }
